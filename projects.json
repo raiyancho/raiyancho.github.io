@@ -9,21 +9,33 @@
     "resume": ""
   },
   "intro": "",
-  "pin": ["world-economy-atlas", "gate-drop-play"],
+  "pin": [
+    "world-economy-atlas",
+    "gate-drop-play"
+  ],
   "hide": [],
   "names": {
     "world-economy-atlas": "World Economy Atlas",
-    "gate-drop-play": "Gate Drop"
+    "gate-drop-play": "SMX Manager"
   },
   "notes": {
-    "world-economy-atlas": "3D world map of trade, supply chains, food, energy, minerals, shipping and IMF forecasts, with a shock simulator and quizzes."
+    "world-economy-atlas": "3D world map of trade, supply chains, food, energy, minerals, shipping and IMF forecasts, with a shock simulator and quizzes.",
+    "gate-drop-play": "A supercross and motocross team-manager game: pick a team, set race strategy and manage riders lap by lap."
   },
   "thumbs": {
     "world-economy-atlas": "thumbs/world-economy-atlas.jpg",
     "gate-drop-play": "thumbs/gate-drop-play.jpg"
   },
   "fallback": [
-    { "name": "world-economy-atlas", "description": "Interactive 3D world map for learning geography, trade, supply chains, food, energy and minerals", "url": "https://raiyancho.github.io/world-economy-atlas/" },
-    { "name": "gate-drop-play", "description": "Gate Drop - supercross/motocross team-manager game (playable build)", "url": "https://raiyancho.github.io/gate-drop-play/" }
+    {
+      "name": "world-economy-atlas",
+      "description": "Interactive 3D world map of the world economy",
+      "url": "https://atlas.raiyanchoudhury.com/"
+    },
+    {
+      "name": "gate-drop-play",
+      "description": "SMX Manager, a supercross and motocross team-manager game",
+      "url": "https://smxmanager.raiyanchoudhury.com/"
+    }
   ]
 }
