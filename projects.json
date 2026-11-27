@@ -14,7 +14,9 @@
     "world-economy-atlas",
     "gate-drop-play"
   ],
-  "hide": [],
+  "hide": [
+    "movie-rankings"
+  ],
   "names": {
     "world-economy-atlas": "World Economy Atlas",
     "gate-drop-play": "SMX Manager"
