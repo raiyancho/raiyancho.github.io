@@ -1,5 +1,13 @@
 {
   "user": "raiyancho",
+  "name": "",
+  "tagline": "",
+  "about": "",
+  "links": {
+    "email": "",
+    "linkedin": "",
+    "resume": ""
+  },
   "intro": "Things I've built and published. New projects with GitHub Pages turned on appear here automatically.",
   "pin": ["world-economy-atlas", "gate-drop-play"],
   "hide": [],
@@ -9,6 +17,10 @@
   },
   "notes": {
     "world-economy-atlas": "3D world map of trade, supply chains, food, energy, minerals, shipping and IMF forecasts, with a shock simulator and quizzes."
+  },
+  "thumbs": {
+    "world-economy-atlas": "thumbs/world-economy-atlas.jpg",
+    "gate-drop-play": "thumbs/gate-drop-play.jpg"
   },
   "fallback": [
     { "name": "world-economy-atlas", "description": "Interactive 3D world map for learning geography, trade, supply chains, food, energy and minerals", "url": "https://raiyancho.github.io/world-economy-atlas/" },
