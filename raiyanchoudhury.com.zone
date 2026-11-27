@@ -1,0 +1,13 @@
+; DNS records that point raiyanchoudhury.com at GitHub Pages.
+; Import in Cloudflare: raiyanchoudhury.com > DNS > Records > Import and Export > Import DNS records.
+; Leave "Proxy imported DNS records" UNTICKED (DNS only), so GitHub can issue the HTTPS certificate.
+; Addresses are GitHub Pages' published ones, checked 27 Nov 2026.
+raiyanchoudhury.com.      3600  IN  A      185.199.108.153
+raiyanchoudhury.com.      3600  IN  A      185.199.109.153
+raiyanchoudhury.com.      3600  IN  A      185.199.110.153
+raiyanchoudhury.com.      3600  IN  A      185.199.111.153
+raiyanchoudhury.com.      3600  IN  AAAA   2606:50c0:8000::153
+raiyanchoudhury.com.      3600  IN  AAAA   2606:50c0:8001::153
+raiyanchoudhury.com.      3600  IN  AAAA   2606:50c0:8002::153
+raiyanchoudhury.com.      3600  IN  AAAA   2606:50c0:8003::153
+www.raiyanchoudhury.com.  3600  IN  CNAME  raiyancho.github.io.

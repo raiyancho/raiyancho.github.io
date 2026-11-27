@@ -84,7 +84,7 @@
   ].filter(Boolean);
   $('links').innerHTML = links.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join('');
   if (cfg.about) { $('about').textContent = cfg.about; $('about-section').hidden = false; }
-  $('intro').textContent = cfg.intro || '';
+  if (cfg.intro) $('intro').textContent = cfg.intro; else $('intro').remove();
   $('gh').href = `https://github.com/${user}`;
 
   // Projects: every public repository with GitHub Pages on, pinned ones first
