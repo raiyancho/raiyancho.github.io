@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>raiyancho · projects</title>
+<meta name="description" content="Projects published on GitHub Pages.">
+<style>
+  :root { --ink: #111; --ink-2: #333; --muted: #6b6b6b; --line: #c9c9c9; --rule: #111; --link: #1f4fa8; --head: #f4f5f7; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 2px solid var(--rule); padding-bottom: 14px; margin-bottom: 22px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .intro { margin: 10px 0 0; color: var(--ink-2); max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .card { border: 2px solid var(--rule); display: flex; flex-direction: column; background: #fff; min-width: 0; }
+  .card p { overflow-wrap: anywhere; }
+  .sub a { color: var(--link); text-decoration: none; }
+  .sub a:hover { text-decoration: underline; }
+  .card h2 { font-size: 17px; margin: 0; padding: 8px 12px; border-bottom: 2px solid var(--rule); background: var(--head); }
+  .card h2 a { color: var(--ink); text-decoration: none; }
+  .card h2 a:hover { text-decoration: underline; }
+  .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card p { margin: 0; color: var(--ink-2); }
+  .meta { font-size: 12px; color: var(--muted); }
+  .links { margin-top: auto; display: flex; gap: 14px; font-size: 14px; }
+  .links a { color: var(--link); text-decoration: none; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  footer a { color: var(--muted); }
+  .hint { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">raiyancho</h1>
+    <p class="sub" id="sub"></p>
+    <p class="intro" id="intro"></p>
+  </header>
+  <section class="grid" id="grid" aria-live="polite"><p class="hint">Loading projects…</p></section>
+  <footer>Projects are listed from <a id="gh" href="https://github.com/raiyancho">GitHub</a>: any public repository with GitHub Pages turned on shows up here. Order, names and hidden projects are set in <code>projects.json</code>.</footer>
+</main>
+<script>
+(async () => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cfg = await fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+  const user = cfg.user || 'raiyancho';
+  const api = path => fetch(`https://api.github.com/${path}`, { headers: { Accept: 'application/vnd.github+json' } }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const [profile, repos] = await Promise.all([api(`users/${user}`), api(`users/${user}/repos?per_page=100&sort=pushed`)]);
+
+  document.getElementById('title').textContent = profile?.name || user;
+  document.getElementById('sub').innerHTML = [profile?.bio ? esc(profile.bio) : '', `<a href="https://github.com/${esc(user)}">github.com/${esc(user)}</a>`].filter(Boolean).join(' · ');
+  document.getElementById('intro').textContent = cfg.intro || '';
+  document.getElementById('gh').href = `https://github.com/${user}`;
+  if (profile?.name) document.title = `${profile.name} · projects`;
+
+  const hide = new Set([...(cfg.hide || []), `${user}.github.io`]);
+  let list;
+  if (Array.isArray(repos)) {
+    list = repos.filter(r => r.has_pages && !r.fork && !r.archived && !hide.has(r.name)).map(r => ({
+      name: r.name, description: r.description, url: r.homepage || `https://${user}.github.io/${r.name}/`,
+      code: r.html_url, language: r.language, updated: r.pushed_at,
+    }));
+  } else {
+    // GitHub's API allows 60 anonymous requests an hour per visitor; fall back to the list in projects.json
+    list = (cfg.fallback || []).filter(p => !hide.has(p.name)).map(p => ({ ...p, code: `https://github.com/${user}/${p.name}` }));
+  }
+  const pin = cfg.pin || [];
+  const rank = n => (pin.includes(n) ? pin.indexOf(n) : pin.length);
+  list.sort((a, b) => rank(a.name) - rank(b.name) || String(b.updated || '').localeCompare(String(a.updated || '')));
+  const pretty = n => cfg.names?.[n] || n.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const when = d => (d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+
+  document.getElementById('grid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <h2><a href="${esc(p.url)}">${esc(pretty(p.name))}</a></h2>
+      <div class="body">
+        <p>${esc(cfg.notes?.[p.name] || p.description || '')}</p>
+        <div class="meta">${[p.language, p.updated ? `updated ${when(p.updated)}` : ''].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="links"><a href="${esc(p.url)}">Open →</a><a href="${esc(p.code)}">Code</a></div>
+      </div>
+    </article>`).join('') : '<p class="hint">No published projects yet.</p>';
+})();
+</script>
+</body>
+</html>

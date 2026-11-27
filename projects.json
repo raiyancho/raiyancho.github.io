@@ -1,0 +1,17 @@
+{
+  "user": "raiyancho",
+  "intro": "Things I've built and published. New projects with GitHub Pages turned on appear here automatically.",
+  "pin": ["world-economy-atlas", "gate-drop-play"],
+  "hide": [],
+  "names": {
+    "world-economy-atlas": "World Economy Atlas",
+    "gate-drop-play": "Gate Drop"
+  },
+  "notes": {
+    "world-economy-atlas": "3D world map of trade, supply chains, food, energy, minerals, shipping and IMF forecasts, with a shock simulator and quizzes."
+  },
+  "fallback": [
+    { "name": "world-economy-atlas", "description": "Interactive 3D world map for learning geography, trade, supply chains, food, energy and minerals", "url": "https://raiyancho.github.io/world-economy-atlas/" },
+    { "name": "gate-drop-play", "description": "Gate Drop - supercross/motocross team-manager game (playable build)", "url": "https://raiyancho.github.io/gate-drop-play/" }
+  ]
+}
